@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loadgen
+  namespace: gradia
+  labels:
+    role: loadtest
+spec:
+  restartPolicy: Never
+  containers:
+    - name: loadgen
+      image: gradia-auth:v1
+      imagePullPolicy: IfNotPresent
+      command: ["python", "-u", "-c"]
+      args:
+        - |
+          import json, random, threading, time, urllib.request
+
+          def worker():
+              while True:
+                  i = random.randint(1, 500)
+                  sid = str(20260000 + i)
+                  body = json.dumps({"student_id": sid, "national_id": "3%013d" % i}).encode()
+                  try:
+                      req = urllib.request.Request("http://auth:8000/api/login", data=body,
+                                                   headers={"Content-Type": "application/json"})
+                      token = json.load(urllib.request.urlopen(req, timeout=10))["access_token"]
+                      for _ in range(5):
+                          req = urllib.request.Request("http://results:8000/api/results/" + sid,
+                                                       headers={"Authorization": "Bearer " + token})
+                          urllib.request.urlopen(req, timeout=10).read()
+                  except Exception as e:
+                      print(e)
+
+          for _ in range(20):
+              threading.Thread(target=worker, daemon=True).start()
+          while True:
+              time.sleep(5)
+              print("running")
