@@ -13,10 +13,10 @@ resources:
 images:
 - name: gradia-auth
   newName: ghcr.io/reemkhalil849-debug/gradia-auth
-  newTag: b1bd92127c530f41e23f8895c038de9e955cd34d
+  newTag: 9e670bb69045e30f452035509858a301058227fa
 - name: gradia-frontend
   newName: ghcr.io/reemkhalil849-debug/gradia-frontend
-  newTag: b1bd92127c530f41e23f8895c038de9e955cd34d
+  newTag: 9e670bb69045e30f452035509858a301058227fa
 - name: gradia-results
   newName: ghcr.io/reemkhalil849-debug/gradia-results
-  newTag: b1bd92127c530f41e23f8895c038de9e955cd34d
+  newTag: 9e670bb69045e30f452035509858a301058227fa
