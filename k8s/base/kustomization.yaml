@@ -10,6 +10,7 @@ resources:
 - redis.yaml
 - results.yaml
 - sealed-secret.yaml
+- dashboard.yaml
 images:
 - name: gradia-auth
   newName: ghcr.io/reemkhalil849-debug/gradia-auth

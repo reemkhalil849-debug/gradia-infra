@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gradia-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  gradia-autoscaling.json: |-
+    {
+      "title": "Gradia Autoscaling",
+      "uid": "gradia-autoscaling",
+      "refresh": "5s",
+      "time": {"from": "now-15m", "to": "now"},
+      "panels": [
+        {
+          "id": 1,
+          "type": "timeseries",
+          "title": "Replicas per service",
+          "gridPos": {"x": 0, "y": 0, "w": 12, "h": 9},
+          "targets": [{"refId": "A",
+            "expr": "kube_deployment_status_replicas{namespace=\"gradia\"}",
+            "legendFormat": "{{deployment}}"}]
+        },
+        {
+          "id": 2,
+          "type": "timeseries",
+          "title": "CPU usage (cores)",
+          "gridPos": {"x": 12, "y": 0, "w": 12, "h": 9},
+          "targets": [{"refId": "A",
+            "expr": "sum by (container) (rate(container_cpu_usage_seconds_total{namespace=\"gradia\",container!=\"\"}[1m]))",
+            "legendFormat": "{{container}}"}]
+        }
+      ]
+    }
